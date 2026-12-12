@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "배포 리전"
   type        = string
-  default     = "ap-northeast-2"
+  default     = "ap-southeast-2"
 }
 
 variable "name_prefix" {

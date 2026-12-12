@@ -59,7 +59,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
-          aws-region: ap-northeast-2
+          aws-region: ap-southeast-2
           role-session-name: gh-plan-${{ github.run_id }}
 
       - name: init
@@ -113,7 +113,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
-          aws-region: ap-northeast-2
+          aws-region: ap-southeast-2
           role-session-name: gh-apply-${{ github.run_id }}
 
       - name: init

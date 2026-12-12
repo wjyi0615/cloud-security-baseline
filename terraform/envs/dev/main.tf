@@ -18,7 +18,7 @@ terraform {
   # bucket은 실행 시 -backend-config로 넘긴다 (backend.hcl.example 참고)
   backend "s3" {
     key          = "envs/dev/terraform.tfstate"
-    region       = "ap-northeast-2"
+    region       = "ap-southeast-2"
     encrypt      = true
     use_lockfile = true
   }

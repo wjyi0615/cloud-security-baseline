@@ -42,6 +42,7 @@ docs/
 
 ### 0. 준비물
 - AWS 계정 (루트 MFA 설정, AWS Budgets로 월 예산 알림 설정 권장)
+- 리전: 기본값은 `ap-southeast-2`(시드니)입니다. AWS 무료 플랜 계정은 할당된 리전만 쓸 수 있어서 그 리전에 맞췄습니다. 다른 리전을 쓰려면 `terraform/*/variables.tf`, `envs/dev/main.tf`의 backend, 워크플로의 `aws-region`을 함께 바꾸세요.
 - 로컬 관리자 자격 증명 (bootstrap 1회용)
 - Terraform 1.10 이상
 
