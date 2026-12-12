@@ -60,6 +60,8 @@ module "github_oidc" {
 
   github_owner          = var.github_owner
   github_repo           = var.github_repo
+  github_owner_id       = var.github_owner_id
+  github_repo_id        = var.github_repo_id
   apply_environment     = "production"
   create_oidc_provider  = var.create_oidc_provider
   name_prefix           = var.name_prefix
