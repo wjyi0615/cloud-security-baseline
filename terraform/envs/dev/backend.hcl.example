@@ -1,0 +1,5 @@
+# 복사해서 backend.hcl로 저장한 뒤 bootstrap 출력의 state_bucket 값을 넣는다.
+#   cp backend.hcl.example backend.hcl
+#   terraform init -backend-config=backend.hcl
+# backend.hcl은 .gitignore에 포함되어 있다.
+bucket = "csb-123456789012-tfstate"

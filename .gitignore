@@ -1,0 +1,26 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+backend.hcl
+*.tfvars
+!*.tfvars.example
+
+# 스캔 결과
+results*.sarif
+*.sarif
+
+# OS / 에디터
+.DS_Store
+.idea/
+.vscode/

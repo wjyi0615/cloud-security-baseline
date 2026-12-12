@@ -1,0 +1,12 @@
+# 의도적으로 예외 처리한 항목. 각 항목의 이유는 docs/architecture.md의 "예외 처리" 표에 있다.
+# 새 항목을 추가할 때는 반드시 이유를 같은 표에 적는다.
+
+# S3 / CloudTrail: KMS 고객 관리형 키 대신 SSE-S3 사용 (비용)
+AVD-AWS-0132
+AVD-AWS-0015
+
+# S3 접근 로그: 로그 버킷 순환 문제로 기본선 범위에서 제외
+AVD-AWS-0089
+
+# CloudTrail → CloudWatch Logs 연동: 수집 비용으로 확장 단계에서 추가
+AVD-AWS-0162
