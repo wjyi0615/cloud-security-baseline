@@ -53,6 +53,7 @@ apply 역할에는 IAM 권한이 전혀 없습니다. CI 파이프라인이 탈�
 | | 검토되지 않은 인프라 변경 | 승인된 plan 파일 그대로만 apply | `deploy.yml` |
 | **인증** | 장기 액세스 키 유출 | GitHub OIDC → STS 임시 자격 증명 (최대 1시간), 저장된 키 없음 | `modules/iam` |
 | | 다른 레포·브랜치가 역할 사용 | 신뢰 정책의 `sub` 조건: 이 레포의 PR / main / production 환경만 | `modules/iam` |
+| | 레포 이름 재사용으로 역할 가로채기 | `sub`에 사용자·레포의 변경 불가 숫자 ID 포함 (`repo:이름@ID/레포@ID:...`) | `modules/iam` |
 | **부인방지** | 누가 무엇을 바꿨는지 부인 | CloudTrail 전 리전 기록 + Git 커밋 + PR 승인 기록 | `modules/logging`, GitHub |
 | | 흔적 지우기 | CI 역할의 `StopLogging`, `DeleteTrail`, 로그 객체 삭제를 명시적 Deny | `modules/iam` |
 | **가용성** | 로그 저장소 무한 증가, 비용 폭증 | 수명 주기 정책 (보관 기간 후 삭제, 미완료 업로드 정리) | `modules/s3` |

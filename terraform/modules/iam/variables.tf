@@ -8,6 +8,16 @@ variable "github_repo" {
   type        = string
 }
 
+variable "github_owner_id" {
+  description = "GitHub 사용자 또는 조직의 숫자 ID (https://api.github.com/users/<이름> 의 id)"
+  type        = string
+}
+
+variable "github_repo_id" {
+  description = "GitHub 레포의 숫자 ID (https://api.github.com/repos/<소유자>/<레포> 의 id)"
+  type        = string
+}
+
 variable "apply_environment" {
   description = "apply 역할을 쓸 수 있는 GitHub Environment 이름 (승인 절차를 걸어둘 것)"
   type        = string

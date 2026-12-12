@@ -23,6 +23,11 @@ locals {
   managed_s3 = "arn:${local.partition}:s3:::${var.managed_bucket_prefix}*"
   state_obj  = "${var.state_bucket_arn}/${var.state_key_prefix}*"
   log_bucket = "arn:${local.partition}:s3:::${var.log_bucket_name}"
+
+  # GitHub OIDC 토큰의 sub는 이름 뒤에 바뀌지 않는 숫자 ID를 붙인다.
+  # 예: repo:wjyi0615@76645219/cloud-security-baseline@1493864261:ref:refs/heads/main
+  # 이름이 같은 레포를 다시 만들어도 ID가 달라서 역할을 가로챌 수 없다.
+  sub_repo = "repo:${var.github_owner}@${var.github_owner_id}/${var.github_repo}@${var.github_repo_id}"
 }
 
 # 계정에 GitHub OIDC 공급자가 이미 있으면 create_oidc_provider = false
@@ -67,8 +72,8 @@ data "aws_iam_policy_document" "plan_trust" {
       test     = "StringEquals"
       variable = "${local.oidc_host}:sub"
       values = [
-        "repo:${local.repo}:pull_request",
-        "repo:${local.repo}:ref:refs/heads/main",
+        "${local.sub_repo}:pull_request",
+        "${local.sub_repo}:ref:refs/heads/main",
       ]
     }
   }
@@ -94,7 +99,7 @@ data "aws_iam_policy_document" "apply_trust" {
     condition {
       test     = "StringEquals"
       variable = "${local.oidc_host}:sub"
-      values   = ["repo:${local.repo}:environment:${var.apply_environment}"]
+      values   = ["${local.sub_repo}:environment:${var.apply_environment}"]
     }
   }
 }
