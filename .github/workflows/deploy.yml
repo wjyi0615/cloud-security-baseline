@@ -55,6 +55,7 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false # 래퍼가 -detailed-exitcode의 종료 코드를 바꾸지 않게 끈다
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -109,6 +110,7 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false # 래퍼가 -detailed-exitcode의 종료 코드를 바꾸지 않게 끈다
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
