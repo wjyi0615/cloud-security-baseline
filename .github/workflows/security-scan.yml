@@ -7,7 +7,8 @@
 # 하나라도 실패하면 PR을 머지할 수 없게 브랜치 보호 규칙에서 이 워크플로를 필수로 지정한다.
 # deploy.yml에서도 배포 전에 이 워크플로를 그대로 호출한다 (workflow_call).
 #
-# 공급망 보안: 실제 운영에서는 각 액션을 태그 대신 커밋 SHA로 고정하는 것을 권장한다.
+# 공급망 보안: Trivy 액션은 커밋 SHA로 고정했다 (태그는 바뀌거나 사라질 수 있음).
+# 나머지 액션도 운영에서는 같은 방식으로 고정하는 것을 권장한다.
 
 name: security-scan
 
@@ -91,7 +92,7 @@ jobs:
 
       # 실패 판정: HIGH, CRITICAL
       - name: Trivy (gate)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: config
           scan-ref: terraform
@@ -102,7 +103,7 @@ jobs:
       # 기록용: 모든 심각도를 Security 탭에 올린다
       - name: Trivy (report)
         if: always()
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: config
           scan-ref: terraform

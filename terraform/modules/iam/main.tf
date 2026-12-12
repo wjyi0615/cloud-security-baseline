@@ -66,7 +66,7 @@ data "aws_iam_policy_document" "plan_trust" {
     condition {
       test     = "StringEquals"
       variable = "${local.oidc_host}:sub"
-      values   = [
+      values = [
         "repo:${local.repo}:pull_request",
         "repo:${local.repo}:ref:refs/heads/main",
       ]
@@ -121,8 +121,8 @@ data "aws_iam_policy_document" "plan" {
   }
 
   statement {
-    sid     = "ReadManagedBuckets"
-    effect  = "Allow"
+    sid    = "ReadManagedBuckets"
+    effect = "Allow"
     actions = [
       "s3:GetBucketAcl",
       "s3:GetBucketCORS",
@@ -180,8 +180,8 @@ data "aws_iam_policy_document" "apply" {
   }
 
   statement {
-    sid     = "ManageBuckets"
-    effect  = "Allow"
+    sid    = "ManageBuckets"
+    effect = "Allow"
     actions = [
       "s3:CreateBucket",
       "s3:PutBucketOwnershipControls",
